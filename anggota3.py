@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import platform
 
 # ===== ARRAY KARTU =====
