@@ -16,5 +16,3 @@ for k in kartu:
         print(k, ": ganti warna")
     else:
         print(k, ": kartu tidak valid")
-
-print("Nama Komputer\t: ", platform.node())
