@@ -35,7 +35,7 @@ def main_menu():
         else:
             print("Tidak ada pilihan lainnya")
 
-
+#game logic
 def mulai_game():
     print("Game dimulai...")
     input("Tekan Enter untuk mengakhiri game (sementara)...")
