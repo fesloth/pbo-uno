@@ -37,7 +37,6 @@ def main_menu():
 
 
 def mulai_game():
-    print("Game dimulai...")def mulai_game():
     print("Game dimulai...")
     input("Tekan Enter untuk mengakhiri game (sementara)...")
 
