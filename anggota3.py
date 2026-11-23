@@ -1,18 +1,15 @@
-import platform
+import random
 
 # ===== ARRAY KARTU =====
 warna_kartu = ["Merah", "Kuning", "Hijau", "Biru"]
-kartu = ["Merah", "Kuning", "Hijau", "Biru", "+2", "+4", "Wild"]
+angka_kartu = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
 
-# ===== IF ELSE =====
-for k in kartu:
-    if k in warna_kartu:
-        print(k, ": kartu warna")
-    elif k == "+2":
-        print(k, ": lawan ambil 2 kartu")
-    elif k == "+4":
-        print(k, ": lawan ambil 4 kartu dan pilih warna")
-    elif k == "Wild":
-        print(k, ": ganti warna")
-    else:
-        print(k, ": kartu tidak valid")
+kartu = []
+for warna in warna_kartu:
+    for angka in angka_kartu:
+        kartu.append(warna + " " + angka)   # contoh : Merah 5
+    kartu.append(warna + " +2")             # +2 ada pada tiap warna
+kartu.append("+4")
+kartu.append("Wild")
+
+random.shuffle(kartu)   # kocok kartu
