@@ -70,11 +70,7 @@ def mulai_game():
 
     # Ambil kartu awal
     while True:
-        kartu_awal = uno_kartu.ambil_kartu(1)
-        if not kartu_awal:
-            print("Kartu sudah habis!")
-            return
-        kartu_awal = kartu_awal[0]
+        kartu_awal = uno_kartu.ambil_kartu(1)[0]
         if kartu_awal.split("|")[1].isdigit():
             break
 
@@ -96,14 +92,11 @@ def mulai_game():
 
         kartu = giliran_pemain(giliran, kartu_pemain[giliran], warna_aktif, angka_aktif)
 
-        # Pemain tidak punya kartu cocok
+        # Pemain tidak punya kartu cocok / memilih ambil kartu
         if kartu is None:
             kartu_baru = uno_kartu.ambil_kartu(1)
-            if kartu_baru:
-                kartu_pemain[giliran].extend(kartu_baru)
-                print(f"{NAMA_PEMAIN[giliran]} mengambil 1 kartu")
-            else:
-                print("Kartu sudah habis!")
+            kartu_pemain[giliran].extend(kartu_baru)
+            print(f"{NAMA_PEMAIN[giliran]} mengambil 1 kartu")
             giliran = pemain_berikut(selesai, giliran)
             continue
 
