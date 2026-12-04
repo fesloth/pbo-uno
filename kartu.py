@@ -1,7 +1,7 @@
 from random import randint
-from main.py import kartu_cocok            # validasi kartu (bagian Syahla)
-from main.py import daftar_kartu_cocok
-from main.py import ada_kartu_cocok
+from main import kartu_cocok            # validasi kartu (bagian Syahla)
+from main import daftar_kartu_cocok
+from main import ada_kartu_cocok
 
 WARNA = ("Merah", "Kuning", "Hijau", "Biru")                        # tuple: data tetap
 ANGKA = ("0", "1", "2", "3", "4", "5", "6", "7", "8", "9")          # tuple: kartu angka biasa
