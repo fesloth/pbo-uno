@@ -1,3 +1,4 @@
+#kerjaan glorii
 import random
 
 warna_kartu = ["Merah", "Kuning", "Hijau", "Biru"]
