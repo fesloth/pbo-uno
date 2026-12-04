@@ -4,8 +4,8 @@ import anggota2 as uno_user
 import anggota3 as uno_kartu
 import anggota4 as uno_cpu
 
-NAMA_PEMAIN = ("Anda", "CPU1", "CPU2")   # tuple: nama pemain tidak berubah
-JUMLAH_KARTU = 7                         # jumlah kartu tiap pemain (tetap 7)
+NAMA_PEMAIN = ("Anda", "CPU1", "CPU2") 
+JUMLAH_KARTU = 7                        
 
 
 def main_menu():
