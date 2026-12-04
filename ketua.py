@@ -1,12 +1,11 @@
 import platform
 from random import randint
-import syahla as uno_syahla
 import anggota2 as uno_user
 import anggota3 as uno_kartu
 import anggota4 as uno_cpu
 
-NAMA_PEMAIN = ("Anda", "CPU1", "CPU2")
-JUMLAH_KARTU = 7
+NAMA_PEMAIN = ("Anda", "CPU1", "CPU2")   # tuple: nama pemain tidak berubah
+JUMLAH_KARTU = 7                         # jumlah kartu tiap pemain (tetap 7)
 
 
 def main_menu():
@@ -46,12 +45,11 @@ def main_menu():
 def mulai_game():
     # Menjalankan satu permainan UNO sampai ada pemain yang kartunya habis
     print("\nPermainan UNO dimulai")
-    jumlah_kartu = uno_syahla.minta_jumlah_kartu(JUMLAH_KARTU)
-    print("Pemain : Anda, CPU1, CPU2 (masing-masing", jumlah_kartu, "kartu)")
+    print("Pemain : Anda, CPU1, CPU2 (masing-masing", JUMLAH_KARTU, "kartu)")
 
-    kartu_pemain = [uno_kartu.ambil_kartu(jumlah_kartu),
-                    uno_kartu.ambil_kartu(jumlah_kartu),
-                    uno_kartu.ambil_kartu(jumlah_kartu)]
+    kartu_pemain = [uno_kartu.ambil_kartu(JUMLAH_KARTU),
+                    uno_kartu.ambil_kartu(JUMLAH_KARTU),
+                    uno_kartu.ambil_kartu(JUMLAH_KARTU)]
     kartu_teratas = uno_kartu.kartu_awal()
     warna_aktif, angka_aktif = uno_kartu.pisah_kartu(kartu_teratas)
 
