@@ -1,9 +1,4 @@
-user revisi
-
-# anggota2.py - Logika USER / PLAYER
-# Materi : Bab 1 (input, percabangan, while), Bab 2 (fungsi, modul),
-#          Bab 3 (list, tuple, set, try-except)
-import anggota3 as uno_kartu
+import kartu as uno_kartu
 
 
 def tampilkan_tangan(tangan, warna_aktif, angka_aktif):

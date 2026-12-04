@@ -1,4 +1,9 @@
+import platform
+
 import random
+import user as uno_user
+import kartu as uno_kartu
+import cpu as uno_cpu
 
 # Bagian Syahla: menentukan jumlah kartu player
 def input_jumlah_kartu():
@@ -58,7 +63,6 @@ while kartu_aktif[0] == "Bebas":
 warna_aktif = kartu_aktif[0]
 angka_aktif = kartu_aktif[1]
 print("\nKartu aktif:", warna_aktif, angka_aktif)
-
 
 # Bagian Syahla: validasi kartu
 kartu_bisa = []

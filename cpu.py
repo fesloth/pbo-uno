@@ -1,7 +1,6 @@
 #kerjaan glorii
 from random import randint
-import uno_kartu
-
+import kartu as uno_kartu
 
 def pilih_kartu_cpu(kartu_cpu, warna_aktif, angka_aktif):
     # Memilih acak satu kartu yang cocok, atau None jika tidak ada
