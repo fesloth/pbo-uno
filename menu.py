@@ -4,10 +4,10 @@ import user as uno_user
 import kartu as uno_kartu
 import cpu as uno_cpu
 
-NAMA_PEMAIN = ("Anda", "CPU1", "CPU2") 
-JUMLAH_KARTU = 7                        
+NAMA_PEMAIN = ("Anda", "CPU1", "CPU2")
+JUMLAH_KARTU = 7
 
-
+# Bagian Ami: Menu utama
 def main_menu():
     # Menu utama: bermain atau keluar
     print("Selamat datang di game UNO!")
@@ -42,6 +42,7 @@ def main_menu():
                 print("Tidak ada pilihan lainnya")
 
 
+# Bagian Ami: Memulai permainan UNO
 def mulai_game():
     # Menjalankan satu permainan UNO sampai ada pemain yang kartunya habis
     print("\nPermainan UNO dimulai")

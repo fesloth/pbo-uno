@@ -1,74 +1,79 @@
 from random import randint
-from main import kartu_cocok            # validasi kartu (bagian Syahla)
-from main import daftar_kartu_cocok
-from main import ada_kartu_cocok
 
-WARNA = ("Merah", "Kuning", "Hijau", "Biru")                        # tuple: data tetap
-ANGKA = ("0", "1", "2", "3", "4", "5", "6", "7", "8", "9")          # tuple: kartu angka biasa
-EFEK_KARTU = {"+2": 2, "+4": 4}                                     # dictionary: jumlah kartu tambahan
-HIASAN_HASIL = {"menang": "*", "kalah": "---"}                    # dictionary: hiasan teks hasil
+# Bagian Kia
+WARNA = ("Merah", "Kuning", "Hijau", "Biru")
+ANGKA = ("0", "1", "2", "3", "4", "5", "6", "7", "8", "9")
+EFEK_KARTU = {"+2": 2, "+4": 4}
+HIASAN_HASIL = {"menang": "*", "kalah": "---"}
+deck = []
 
-deck = []   # list: tumpukan kartu (isinya tuple)
-
-
-def kocok_deck():
-    # Mengocok deck: tiap posisi ditukar dengan posisi acak
-    for i in range(len(deck)):
-        j = randint(0, len(deck) - 1)
-        sementara = deck[i]
-        deck[i] = deck[j]
-        deck[j] = sementara
-
-
+# Bagian Syahla: membuat deck kartu
 def buat_deck():
-    # Membuat dan mengocok deck baru (52 kartu)
     deck.clear()
+
     for warna in WARNA:
         for angka in ANGKA:
             deck.append((warna, angka))
-        deck.append((warna, "+2"))            # +2 ada pada tiap warna
+        deck.append((warna, "+2"))
     for i in range(4):
         deck.append(("Bebas", "+4"))
         deck.append(("Bebas", "Ganti Warna"))
     kocok_deck()
 
 
+# Bagian Syahla: mengocok deck
+def kocok_deck():
+    for i in range(len(deck)):
+        j = randint(0, len(deck) - 1)
+        sementara = deck[i]
+        deck[i] = deck[j]
+        deck[j] = sementara
+
 def ambil_satu():
-    # Mengambil satu kartu dari deck; jika deck habis, buat deck baru
+    # Mengambil satu kartu dari deck
     if len(deck) == 0:
         buat_deck()
-    return deck.pop()
+    else:
+        pass
+    kartu = deck.pop()
+    return kartu
 
 
 def ambil_kartu(jumlah=7):
-    # Membagikan 'jumlah' kartu untuk satu pemain (dipanggil main)
+    # Membagikan kartu untuk satu pemain
     hasil = []
+
     for i in range(jumlah):
-        hasil.append(ambil_satu())
-    hasil.sort()   # urutkan agar kartu sewarna berkelompok
+        kartu = ambil_satu()
+        hasil.append(kartu)
+    hasil.sort()
     return hasil
 
-
 def pisah_kartu(kartu):
-    # ("Merah", "5") -> ("Merah", "5")  (mengembalikan dua nilai sekaligus)
-    return kartu[0], kartu[1]
-
+    # Memisahkan warna dan angka kartu
+    warna = kartu[0]
+    angka = kartu[1]
+    return warna, angka
 
 def kartu_awal():
-    # Kartu pertama di meja: harus kartu angka biasa (bukan +2 / Bebas)
+    # Memilih kartu awal di meja
     terpilih = None
     while terpilih == None:
         for kartu in deck:
-            if terpilih == None and kartu[1] in ANGKA:
+            if kartu[1] in ANGKA:
                 terpilih = kartu
+                break
+            else:
+                pass
         if terpilih == None:
             buat_deck()
-    deck.remove(terpilih)
+        else:
+            deck.remove(terpilih)
     return terpilih
 
-
+# bagian kia
 def tambah_kartu(tangan, jumlah=1, giliran=-1):
-    # Menambah kartu ke tangan pemain. Kartu baru hanya ditampilkan untuk user (giliran 0)
+    # Menambahkan kartu ke tangan pemain
     baru = ambil_kartu(jumlah)
     for kartu in baru:
         tangan.append(kartu)
@@ -80,7 +85,7 @@ def tambah_kartu(tangan, jumlah=1, giliran=-1):
 
 
 def jumlah_tambahan(angka_aktif):
-    # Jumlah kartu hukuman: +2 -> 2, +4 -> 4, selain itu 0
+    # Menghitung jumlah kartu hukuman
     if angka_aktif in EFEK_KARTU:
         return EFEK_KARTU[angka_aktif]
     else:
@@ -88,21 +93,19 @@ def jumlah_tambahan(angka_aktif):
 
 
 def teks_kartu(kartu):
-    # ("Merah", "5") -> "Merah 5", ("Bebas", "+4") -> "+4 (Bebas)"
+    # Mengubah kartu menjadi teks
     warna, angka = pisah_kartu(kartu)
     if warna == "Bebas":
         return angka + " (Bebas)"
     else:
         return warna + " " + angka
 
-
 def teks_warna(warna):
-    # Teks warna untuk ditampilkan
+    # Menampilkan teks warna
     return warna
 
-
 def teks_hasil(status, pesan):
-    # Teks hasil akhir dengan hiasan sesuai status ("menang" / "kalah")
+    # Menampilkan hasil permainan
     hiasan = ""
     if status in HIASAN_HASIL:
         hiasan = HIASAN_HASIL[status]
