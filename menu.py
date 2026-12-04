@@ -1,8 +1,8 @@
 import platform
 from random import randint
-import anggota2 as uno_user
-import anggota3 as uno_kartu
-import anggota4 as uno_cpu
+import user as uno_user
+import kartu as uno_kartu
+import cpu as uno_cpu
 
 NAMA_PEMAIN = ("Anda", "CPU1", "CPU2") 
 JUMLAH_KARTU = 7                        
