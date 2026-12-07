@@ -22,18 +22,10 @@ def main_menu():
 
         match inputan:
             case "1":
-                main_lagi = True
-                while main_lagi == True:
-                    mulai_game()
-
-                    print()
-                    print("1. Bermain lagi")
-                    print("2. Keluar")
-                    pilih = input("Masukkan Pilihan: ")
-                    if pilih != "1":
-                        main_lagi = False
-                        aktif = False
-                        print("Terima kasih telah bermain!")
+                mulai_game()
+                print()
+                print("Terima kasih telah bermain!")
+                aktif = False
             case "2":
                 print("Anda memilih keluar")
                 print("Terima kasih telah bermain!")
