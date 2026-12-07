@@ -1,4 +1,3 @@
-import platform
 from random import randint
 import user as uno_user
 import kartu as uno_kartu
@@ -111,6 +110,5 @@ def mulai_game():
         print(uno_kartu.teks_hasil("menang", "Kartu Anda habis. Anda Menang !"))
     else:
         print(uno_kartu.teks_hasil("kalah", "Kartu " + NAMA_PEMAIN[pemenang] + " habis. Anda Kalah !"))
-
 
 main_menu()

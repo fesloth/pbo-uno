@@ -20,7 +20,6 @@ def buat_deck():
         deck.append(("Bebas", "Ganti Warna"))
     kocok_deck()
 
-
 # Bagian Syahla: mengocok deck
 def kocok_deck():
     for i in range(len(deck)):
@@ -37,7 +36,6 @@ def ambil_satu():
         pass
     kartu = deck.pop()
     return kartu
-
 
 def ambil_kartu(jumlah=7):
     # Membagikan kartu untuk satu pemain
