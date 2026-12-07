@@ -109,14 +109,12 @@ def tambah_kartu(tangan, jumlah=1, giliran=-1):
         for kartu in baru:
             print("-", teks_kartu(kartu))
 
-
 def jumlah_tambahan(angka_aktif):
     # Menghitung jumlah kartu hukuman
     if angka_aktif in EFEK_KARTU:
         return EFEK_KARTU[angka_aktif]
     else:
         return 0
-
 
 def teks_kartu(kartu):
     # Mengubah kartu menjadi teks

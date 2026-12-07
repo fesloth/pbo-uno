@@ -40,7 +40,6 @@ def main_menu():
             case _:
                 print("Tidak ada pilihan lainnya")
 
-
 # Bagian Ami: Memulai permainan UNO
 def mulai_game():
     # Menjalankan satu permainan UNO sampai ada pemain yang kartunya habis

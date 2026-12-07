@@ -10,7 +10,6 @@ def pilih_kartu_cpu(kartu_cpu, warna_aktif, angka_aktif):
     else:
         return None
 
-
 def pilih_warna_cpu():
     # Memilih warna acak setelah CPU memainkan kartu Bebas
     return uno_kartu.WARNA[randint(0, len(uno_kartu.WARNA) - 1)]
