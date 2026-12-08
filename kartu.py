@@ -33,7 +33,7 @@ def ambil_satu():
     if len(deck) == 0:
         buat_deck()
     else:
-        pass
+        print("Deck masih tersedia")
     kartu = deck.pop()
     return kartu
 
