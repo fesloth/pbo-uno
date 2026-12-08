@@ -57,12 +57,13 @@ def kartu_awal():
     # Memilih kartu awal di meja
     terpilih = None
     while terpilih == None:
+        ditemukan = False
         for kartu in deck:
             if kartu[1] in ANGKA:
                 terpilih = kartu
-                break
-            else:
-                pass
+                ditemukan = True
+            if ditemukan == True:
+                terpilih = kartu
         if terpilih == None:
             buat_deck()
         else:
@@ -71,21 +72,17 @@ def kartu_awal():
 
 # Mengecek kartu yang bisa dimainkan
 def kartu_cocok(kartu, warna_aktif, angka_aktif):
+    cocok = False
     if kartu[0] == warna_aktif or kartu[1] == angka_aktif or kartu[0] == "Bebas":
-        return True
-    else:
-        return False
+        cocok = True
+    return cocok
 
 # Mengambil daftar kartu yang bisa dimainkan
 def daftar_kartu_cocok(tangan, warna_aktif, angka_aktif):
     hasil = []
-
     for kartu in tangan:
         if kartu_cocok(kartu, warna_aktif, angka_aktif):
             hasil.append(kartu)
-        else:
-            pass
-
     return hasil
 
 # Mengecek apakah ada kartu yang bisa dimainkan
