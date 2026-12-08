@@ -71,6 +71,34 @@ def kartu_awal():
             deck.remove(terpilih)
     return terpilih
 
+# Mengecek kartu yang bisa dimainkan
+def kartu_cocok(kartu, warna_aktif, angka_aktif):
+    if kartu[0] == warna_aktif or kartu[1] == angka_aktif or kartu[0] == "Bebas":
+        return True
+    else:
+        return False
+
+# Mengambil daftar kartu yang bisa dimainkan
+def daftar_kartu_cocok(tangan, warna_aktif, angka_aktif):
+    hasil = []
+
+    for kartu in tangan:
+        if kartu_cocok(kartu, warna_aktif, angka_aktif):
+            hasil.append(kartu)
+        else:
+            pass
+
+    return hasil
+
+# Mengecek apakah ada kartu yang bisa dimainkan
+def ada_kartu_cocok(tangan, warna_aktif, angka_aktif):
+    hasil = daftar_kartu_cocok(tangan, warna_aktif, angka_aktif)
+
+    if len(hasil) > 0:
+        return True
+    else:
+        return False
+
 # bagian kia
 def tambah_kartu(tangan, jumlah=1, giliran=-1):
     # Menambahkan kartu ke tangan pemain

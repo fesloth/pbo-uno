@@ -4,6 +4,7 @@ import kartu as uno_kartu
 
 def pilih_kartu_cpu(kartu_cpu, warna_aktif, angka_aktif):
     # Memilih acak satu kartu yang cocok, atau None jika tidak ada
+    
     bisa_dimainkan = uno_kartu.daftar_kartu_cocok(kartu_cpu, warna_aktif, angka_aktif)
     if len(bisa_dimainkan) > 0:
         return bisa_dimainkan[randint(0, len(bisa_dimainkan) - 1)]
