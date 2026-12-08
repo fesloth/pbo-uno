@@ -15,7 +15,7 @@ def main_menu():
     while aktif == True:
         print()
         print("Daftar Pilihan:")
-        print("1. Bermain")
+        print("1. Bermain")``
         print("2. Keluar")
         inputan = input("Masukkan Pilihan: ")
 
@@ -31,7 +31,6 @@ def main_menu():
                 aktif = False
             case _:
                 print("Tidak ada pilihan lainnya")
-
 
 # Bagian Ami: Memulai permainan UNO
 def mulai_game():
@@ -109,6 +108,5 @@ def mulai_game():
         print(uno_kartu.teks_hasil("menang", "Kartu Anda habis. Anda Menang !"))
     else:
         print(uno_kartu.teks_hasil("kalah", "Kartu " + NAMA_PEMAIN[pemenang] + " habis. Anda Kalah !"))
-
 
 main_menu()

@@ -1,7 +1,7 @@
 from random import randint
 
 # Bagian Kia
-WARNA = ("Merah", "Kuning", "Hijau", "Biru")
+WARNA = ("❤️", "💛", "💚", "💙")
 ANGKA = ("0", "1", "2", "3", "4", "5", "6", "7", "8", "9")
 EFEK_KARTU = {"+2": 2, "+4": 4}
 HIASAN_HASIL = {"menang": "*", "kalah": "---"}
@@ -20,7 +20,6 @@ def buat_deck():
         deck.append(("Bebas", "Ganti Warna"))
     kocok_deck()
 
-
 # Bagian Syahla: mengocok deck
 def kocok_deck():
     for i in range(len(deck)):
@@ -37,7 +36,6 @@ def ambil_satu():
         pass
     kartu = deck.pop()
     return kartu
-
 
 def ambil_kartu(jumlah=7):
     # Membagikan kartu untuk satu pemain
@@ -59,12 +57,13 @@ def kartu_awal():
     # Memilih kartu awal di meja
     terpilih = None
     while terpilih == None:
+        ditemukan = False
         for kartu in deck:
             if kartu[1] in ANGKA:
                 terpilih = kartu
-                break
-            else:
-                pass
+                ditemukan = True
+            if ditemukan == True:
+                terpilih = kartu
         if terpilih == None:
             buat_deck()
         else:
@@ -73,21 +72,17 @@ def kartu_awal():
 
 # Mengecek kartu yang bisa dimainkan
 def kartu_cocok(kartu, warna_aktif, angka_aktif):
+    cocok = False
     if kartu[0] == warna_aktif or kartu[1] == angka_aktif or kartu[0] == "Bebas":
-        return True
-    else:
-        return False
+        cocok = True
+    return cocok
 
 # Mengambil daftar kartu yang bisa dimainkan
 def daftar_kartu_cocok(tangan, warna_aktif, angka_aktif):
     hasil = []
-
     for kartu in tangan:
         if kartu_cocok(kartu, warna_aktif, angka_aktif):
             hasil.append(kartu)
-        else:
-            pass
-
     return hasil
 
 # Mengecek apakah ada kartu yang bisa dimainkan
@@ -111,14 +106,12 @@ def tambah_kartu(tangan, jumlah=1, giliran=-1):
         for kartu in baru:
             print("-", teks_kartu(kartu))
 
-
 def jumlah_tambahan(angka_aktif):
     # Menghitung jumlah kartu hukuman
     if angka_aktif in EFEK_KARTU:
         return EFEK_KARTU[angka_aktif]
     else:
         return 0
-
 
 def teks_kartu(kartu):
     # Mengubah kartu menjadi teks
