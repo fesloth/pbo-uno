@@ -72,9 +72,10 @@ def kartu_awal():
 
 # Mengecek kartu yang bisa dimainkan
 def kartu_cocok(kartu, warna_aktif, angka_aktif):
-    cocok = False
     if kartu[0] == warna_aktif or kartu[1] == angka_aktif or kartu[0] == "Bebas":
         cocok = True
+    else:
+        cocok = False
     return cocok
 
 # Mengambil daftar kartu yang bisa dimainkan
