@@ -15,7 +15,7 @@ def main_menu():
     while aktif == True:
         print()
         print("Daftar Pilihan:")
-        print("1. Bermain")``
+        print("1. Bermain")
         print("2. Keluar")
         inputan = input("Masukkan Pilihan: ")
 
