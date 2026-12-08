@@ -1,6 +1,5 @@
 import kartu as uno_kartu
 
-
 def tampilkan_tangan(tangan, warna_aktif, angka_aktif):
     # Menampilkan kartu user beserta tanda kartu yang bisa dimainkan
     print("\nKartu yang kamu miliki:")
@@ -17,7 +16,6 @@ def tampilkan_tangan(tangan, warna_aktif, angka_aktif):
         if warna in warna_unik:
             print(warna, end=" ")
     print()
-
 
 def pilih_kartu_user(kartu_user, warna_aktif, angka_aktif):
     # Mengembalikan kartu yang dimainkan, atau None jika user mengambil kartu
@@ -46,7 +44,6 @@ def pilih_kartu_user(kartu_user, warna_aktif, angka_aktif):
         except ValueError:
             print("Masukkan angka yang benar!")
     return kartu_dipilih
-
 
 def pilih_warna_user():
     # Dipanggil main setelah user memainkan kartu Bebas

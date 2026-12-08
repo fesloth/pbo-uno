@@ -1,4 +1,3 @@
-import platform
 from random import randint
 import user as uno_user
 import kartu as uno_kartu
@@ -40,7 +39,6 @@ def main_menu():
                 aktif = False
             case _:
                 print("Tidak ada pilihan lainnya")
-
 
 # Bagian Ami: Memulai permainan UNO
 def mulai_game():
@@ -111,6 +109,5 @@ def mulai_game():
         print(uno_kartu.teks_hasil("menang", "Kartu Anda habis. Anda Menang !"))
     else:
         print(uno_kartu.teks_hasil("kalah", "Kartu " + NAMA_PEMAIN[pemenang] + " habis. Anda Kalah !"))
-
 
 main_menu()
