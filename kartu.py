@@ -78,12 +78,13 @@ def kartu_cocok(kartu, warna_aktif, angka_aktif):
         cocok = False
     return cocok
 
-# Mengambil daftar kartu yang bisa dimainkan
 def daftar_kartu_cocok(tangan, warna_aktif, angka_aktif):
     hasil = []
     for kartu in tangan:
         if kartu_cocok(kartu, warna_aktif, angka_aktif):
             hasil.append(kartu)
+        else:
+            print("Kartu", kartu)
     return hasil
 
 # Mengecek apakah ada kartu yang bisa dimainkan
