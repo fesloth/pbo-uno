@@ -1,4 +1,3 @@
-import platform
 from random import randint
 import user as uno_user
 import kartu as uno_kartu
@@ -49,6 +48,7 @@ def mulai_game():
     giliran = randint(0, 2)
     pemenang = -1    # -1 artinya belum ada yang menang
 
+    # Ulangi giliran sampai ada pemenang
     while pemenang == -1:
         nama = NAMA_PEMAIN[giliran]
         tangan = kartu_pemain[giliran]
@@ -57,6 +57,7 @@ def mulai_game():
         print("Kartu teratas : " + uno_kartu.teks_kartu(kartu_teratas) +
               "   (warna aktif : " + uno_kartu.teks_warna(warna_aktif) + ")")
 
+        # Pemain memilih kartu (giliran 0 = Anda, selain itu = CPU)
         if giliran == 0:
             print("Sisa kartu CPU1 :", len(kartu_pemain[1]),
                   "| Sisa kartu CPU2 :", len(kartu_pemain[2]))
@@ -64,6 +65,7 @@ def mulai_game():
         else:
             kartu = uno_cpu.pilih_kartu_cpu(tangan, warna_aktif, angka_aktif)
 
+        # Tidak ada kartu yang dimainkan: pemain mengambil 1 kartu
         if kartu == None:
             if uno_kartu.ada_kartu_cocok(tangan, warna_aktif, angka_aktif):
                 print(nama, "memilih mengambil 1 kartu")
@@ -71,12 +73,15 @@ def mulai_game():
                 print(nama, "tidak bisa jalan dan mengambil 1 kartu")
             uno_kartu.tambah_kartu(tangan, 1, giliran)
             giliran = (giliran + 1) % 3
+
+        # Ada kartu yang dimainkan: buang dari tangan, jadikan kartu teratas
         else:
             tangan.remove(kartu)
             kartu_teratas = kartu
             warna_aktif, angka_aktif = uno_kartu.pisah_kartu(kartu)
             print(nama, "memainkan", uno_kartu.teks_kartu(kartu))
 
+            # Kartu Bebas: pemain memilih warna baru (angka_aktif tidak diubah)
             if warna_aktif == "Bebas":
                 if giliran == 0:
                     warna_aktif = uno_user.pilih_warna_user()
@@ -85,6 +90,7 @@ def mulai_game():
                 print("Warna diganti menjadi", uno_kartu.teks_warna(warna_aktif))
             print("Sisa kartu", nama, ":", len(tangan))
 
+            # Kartu habis: pemain ini menang
             if len(tangan) == 0:
                 pemenang = giliran
             else:
