@@ -84,7 +84,7 @@ def daftar_kartu_cocok(tangan, warna_aktif, angka_aktif):
         if kartu_cocok(kartu, warna_aktif, angka_aktif):
             hasil.append(kartu)
         else:
-            print("Kartu", kartu)
+            None
     return hasil
 
 # Mengecek apakah ada kartu yang bisa dimainkan
