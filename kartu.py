@@ -117,39 +117,47 @@ def ada_kartu_cocok(tangan, warna_aktif, angka_aktif):
         return False
 
 # bagian kia
-def tambah_kartu(tangan, jumlah=1, giliran=-1):
-    # Menambahkan kartu ke tangan pemain
-    baru = ambil_kartu(jumlah)
-    for kartu in baru:
-        tangan.append(kartu)
-    tangan.sort()
-    if giliran == 0:
-        print("Kamu mendapat kartu:")
-        for kartu in baru:
-            print("-", teks_kartu(kartu))
+def buat_deck():
+    # Buat semua kartu (4 warna x angka & efek), lalu kocok
+    deck = [{"warna": w, "nilai": n} for w in warna for n in (*angka, *efek_kartu)]
+    random.shuffle(deck)
+    return deck
 
-def jumlah_tambahan(angka_aktif):
-    # Menghitung jumlah kartu hukuman
-    if angka_aktif in EFEK_KARTU:
-        return EFEK_KARTU[angka_aktif]
-    else:
-        return 0
 
 def teks_kartu(kartu):
-    # Mengubah kartu menjadi teks
-    warna, angka = pisah_kartu(kartu)
-    if warna == "Bebas":
-        return angka + " (Bebas)"
-    else:
-        return warna + " " + angka
+    # Ubah kartu jadi teks, contoh: "🟥 5"
+    if kartu["warna"] == "Bebas":
+        return kartu["nilai"] + " (Bebas)"
+    return kartu["warna"] + " " + kartu["nilai"]
 
-def teks_warna(warna):
-    # Menampilkan teks warna
-    return warna
 
 def teks_hasil(status, pesan):
-    # Menampilkan hasil permainan
-    hiasan = ""
-    if status in HIASAN_HASIL:
-        hiasan = HIASAN_HASIL[status]
+    # Beri hiasan pada pesan, contoh: "* Kamu menang * "
+    hiasan = hiasan_hasil.get(status, "")
     return hiasan + " " + pesan + " " + hiasan
+
+
+def jumlah_tambahan(nilai):
+    # Jumlah kartu hukuman: +2 -> 2, +4 -> 4, lainnya -> 0
+    return efek_kartu.get(nilai, 0)
+
+
+def tambah_kartu(tangan, deck, jumlah=1, giliran=-1):
+    # Ambil kartu dari deck ke tangan pemain
+    baru = [deck.pop() for _ in range(min(jumlah, len(deck)))]
+    tangan.extend(baru)
+    tangan.sort(key=lambda k: (k["warna"], k["nilai"]))
+    # Pesan hanya dibuat untuk pemain (giliran 0)
+    if giliran == 0:
+        return ["Kamu mendapat kartu:"] + ["- " + teks_kartu(k) for k in baru]
+    return []
+
+
+def mulai(request):
+    # Halaman awal: buat deck, bagikan 7 kartu
+    deck = buat_deck()
+    tangan = []
+    pesan = tambah_kartu(tangan, deck, jumlah=7, giliran=0)
+    request.session["deck"] = deck  # simpan per pemain
+    request.session["tangan"] = tangan
+    return JsonResponse({"pesan": pesan, "sisa_deck": len(deck)})
