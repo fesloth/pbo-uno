@@ -1,11 +1,31 @@
-from random import randint
+import json
+import random
+from pathlib import Path
 
-# Bagian Kia
-WARNA = ("🟥", "🟨", "🟩", "🟦")
-ANGKA = ("0", "1", "2", "3", "4", "5", "6", "7", "8", "9")
-EFEK_KARTU = {"+2": 2, "+4": 4}
-HIASAN_HASIL = {"menang": "*", "kalah": "---"}
-deck = []
+from django.http import JsonResponse
+
+#bagian kia
+# baca data dari file JSON yang terpisah (satu folder dengan views.py)
+with open(Path(__file__).parent / "data.json", encoding="utf-8") as f:
+    data = json.load(f)
+
+warna = data["warna"]
+angka = data["angka"]
+efek_kartu = data["efek_kartu"]
+hiasan_hasil = data["hiasan_hasil"]
+
+
+def buat_deck():
+    deck = [{"warna": w, "nilai": n} for w in warna for n in (*angka, *efek_kartu)]
+    random.shuffle(deck)
+    return deck
+
+
+def mulai(request):
+    request.session["deck"] = buat_deck()  # deck per pemain, bukan global
+    return JsonResponse({"jumlah_kartu": len(request.session["deck"])})
+
+
 
 # Bagian Syahla: membuat deck kartu
 def buat_deck():
