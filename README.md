@@ -16,10 +16,6 @@ Proyek ini merupakan tugas kelompok UTS yang bertujuan untuk menerapkan konsep P
 | 4 | Sazkia Aprillia Azzahra | C030325101 |
 | 5 | Nisrina Tiara Mahardika | C030325133 |
 
-Proyek ini dibuat untuk kepentingan pendidikan dan belum didaftarkan secara resmi sebagai Hak Kekayaan Intelektual (HaKI).
-
-Nama dan merek UNO merupakan milik pemegang hak masing-masing. Proyek ini tidak berafiliasi dengan pemilik merek UNO.
-
 ## 🛠️ Teknologi yang Digunakan
 
 - **Bahasa Pemrograman:** Python
@@ -34,6 +30,24 @@ Dalam proses pengembangan proyek ini, kelompok menggunakan bantuan teknologi Art
 Penggunaan AI berperan sebagai alat bantu dalam proses pembelajaran dan pengembangan program. Seluruh anggota kelompok bertanggung jawab atas hasil akhir proyek.
 
 Informasi penggunaan AI dicantumkan sebagai bentuk keterbukaan dan transparansi akademik sesuai dengan ketentuan tugas yang mengacu pada Regulasi Uni Eropa (UE) 2024/1689 tentang Artificial Intelligence (AI Act).
+
+## ©️ Hak Cipta
+
+Copyright © 2026 Kelompok 4.
+
+Hak cipta atas kode program dan dokumentasi orisinal proyek ini dimiliki oleh anggota Kelompok 4:
+
+1. Gloria Ester Silaban (C030325011)
+2. Saibatul Aslamiah (C030325046)
+3. Syahla Nur Azizah (C030325053)
+4. Sazkia Aprillia Azzahra (C030325101)
+5. Nisrina Tiara Mahardika (C030325133)
+
+Proyek ini dibuat untuk kepentingan pendidikan dan belum didaftarkan secara resmi sebagai Hak Kekayaan Intelektual (HaKI).
+
+Nama dan merek UNO merupakan milik pemegang hak masing-masing. Proyek ini tidak berafiliasi dengan pemilik merek UNO.
+
+---
 
 ## 🎓 Informasi Mata Kuliah
 
