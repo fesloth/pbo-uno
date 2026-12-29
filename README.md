@@ -21,6 +21,16 @@ Proyek ini merupakan tugas kelompok UTS yang bertujuan untuk menerapkan konsep P
 - **Bahasa Pemrograman:** Python
 - **Konsep Pemrograman:** Object-Oriented Programming (OOP)
 
+## 🤖 Penggunaan Artificial Intelligence (AI)
+
+Dalam proses pengembangan proyek ini, kelompok menggunakan bantuan teknologi Artificial Intelligence (AI), yaitu:
+
+- **Claude AI (Anthropic):** Membantu penyusunan logika program, pengembangan kode, debugging, dan perbaikan kesalahan program.
+
+Penggunaan AI berperan sebagai alat bantu dalam proses pembelajaran dan pengembangan program. Seluruh anggota kelompok bertanggung jawab atas hasil akhir proyek.
+
+Informasi penggunaan AI dicantumkan sebagai bentuk keterbukaan dan transparansi akademik sesuai dengan ketentuan tugas yang mengacu pada Regulasi Uni Eropa (UE) 2024/1689 tentang Artificial Intelligence (AI Act).
+
 ## 🎓 Informasi Mata Kuliah
 
 - **Mata Kuliah:** Pemrograman Berorientasi Objek
