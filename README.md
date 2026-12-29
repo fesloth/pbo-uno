@@ -16,6 +16,10 @@ Proyek ini merupakan tugas kelompok UTS yang bertujuan untuk menerapkan konsep P
 | 4 | Sazkia Aprillia Azzahra | C030325101 |
 | 5 | Nisrina Tiara Mahardika | C030325133 |
 
+Proyek ini dibuat untuk kepentingan pendidikan dan belum didaftarkan secara resmi sebagai Hak Kekayaan Intelektual (HaKI).
+
+Nama dan merek UNO merupakan milik pemegang hak masing-masing. Proyek ini tidak berafiliasi dengan pemilik merek UNO.
+
 ## 🛠️ Teknologi yang Digunakan
 
 - **Bahasa Pemrograman:** Python
